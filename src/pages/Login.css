@@ -1,0 +1,132 @@
+/* Full page container */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f3f4f6;
+    /* light gray background */
+    font-family: 'Inter', sans-serif;
+}
+
+/* Login Card */
+.login-card {
+    background-color: #ffffff;
+    padding: 2rem 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+}
+
+/* Title & Subtitle */
+.login-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+    font-size: 0.95rem;
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+}
+
+/* Form */
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    color: #374151;
+}
+
+.form-group input {
+    padding: 0.55rem 0.9rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 6px rgba(99, 102, 241, 0.2);
+}
+
+/* Forgot Password Link */
+.forgot-password {
+    text-align: right;
+    margin-bottom: 1.2rem;
+}
+
+.forgot-password a {
+    font-size: 0.85rem;
+    color: #6366f1;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.forgot-password a:hover {
+    color: #4f46e5;
+}
+
+/* Login Button */
+.login-button {
+    padding: 0.65rem 0;
+    background-color: #6366f1;
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.login-button:hover {
+    background-color: #4f46e5;
+    transform: scale(1.03);
+}
+
+/* Signup text */
+.signup-text {
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.signup-link {
+    color: #6366f1;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.signup-link:hover {
+    color: #4f46e5;
+}
+
+/* Responsive */
+@media screen and (max-width: 480px) {
+    .login-card {
+        padding: 1.8rem 1.5rem;
+        border-radius: 10px;
+    }
+
+    .login-title {
+        font-size: 1.6rem;
+    }
+}

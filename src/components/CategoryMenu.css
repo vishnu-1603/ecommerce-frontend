@@ -1,0 +1,101 @@
+/* Base menu styling */
+.category-menu {
+  background-color: #ffffff;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: 'Inter', sans-serif;
+}
+
+.category-menu-container {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.category-item {
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.category-item:hover {
+  transform: translateY(-2px); /* subtle lift on hover */
+}
+
+/* Top-level links */
+.category-link {
+  text-decoration: none;
+  font-weight: 600;
+  color: #1f2937; /* darker gray for readability */
+  padding: 0.5rem 0.8rem;
+  transition: color 0.3s, background 0.3s;
+  border-radius: 6px;
+}
+.category-link:hover {
+  color: #ffffff;
+  background: linear-gradient(90deg, #6366f1, #4f46e5);
+}
+
+/* Subcategory dropdown */
+.subcategory-menu {
+  display: none;
+  position: absolute;
+  top: 120%;
+  left: 0;
+  background-color: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  list-style: none;
+  padding: 0.5rem 0;
+  min-width: 180px;
+  z-index: 20;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.category-item:hover .subcategory-menu {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subcategory links */
+.subcategory-link {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: #374151;
+  text-decoration: none;
+  transition: all 0.2s;
+  border-radius: 6px;
+}
+.subcategory-link:hover {
+  background: linear-gradient(90deg, #6366f1, #4f46e5);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .category-menu-container {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .subcategory-menu {
+    position: relative;
+    top: 0;
+    transform: translateY(0);
+    box-shadow: none;
+    border: none;
+    border-radius: 6px;
+  }
+
+  .category-item:hover .subcategory-menu {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+  }
+}
