@@ -1,0 +1,57 @@
+/* Orders.css */
+
+.orders-page {
+    padding: 8rem 2rem 4rem;
+    background-color: #f9fafb;
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+}
+
+.orders-container {
+    max-width: 1000px;
+    width: 100%;
+}
+
+.orders-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: #111827;
+}
+
+.empty-orders {
+    text-align: center;
+    background: white;
+    padding: 5rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e5e7eb;
+}
+
+.empty-orders p {
+    font-size: 1.25rem;
+    color: #6b7280;
+    margin-bottom: 2rem;
+}
+
+.shop-now-btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background-color: #000;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 12px;
+    transition: transform 0.2s;
+}
+
+.shop-now-btn:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 640px) {
+    .orders-page {
+        padding-top: 6rem;
+    }
+}

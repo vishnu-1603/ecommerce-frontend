@@ -1,40 +1,40 @@
-import React, { createContext, useState, useContext } from 'react';
+import { createContext, useContext, useState, useEffect } from "react";
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [user, setUser] = useState(() => {
+    const savedUser = localStorage.getItem("user");
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
 
-  const login = (email, password) => {
-    // Login logic
+  const isAuthenticated = !!user;
+
+  const login = (email) => {
+    const userData = { email, name: email.split("@")[0] };
+    setUser(userData);
+    localStorage.setItem("user", JSON.stringify(userData));
+    return true;
   };
 
   const logout = () => {
-    // Logout logic
     setUser(null);
-    setIsAuthenticated(false);
+    localStorage.removeItem("user");
   };
 
-  const signup = (email, password) => {
-    // Signup logic
-  };
-
-  const value = {
-    user,
-    isAuthenticated,
-    login,
-    logout,
-    signup,
-  };
-
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={{ user, isAuthenticated, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
 };
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
+
   if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error("useAuth must be used within an AuthProvider");
   }
+
   return context;
 };

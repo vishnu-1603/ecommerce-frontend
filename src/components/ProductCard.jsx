@@ -1,40 +1,47 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 import "./ProductCard.css";
 
 const ProductCard = ({ product }) => {
+  const { addToCart } = useCart();
+
   return (
     <div className="product-card">
-
-      {/* Product Image */}
-      <div className="product-image">
-        <img src={product.image} />
+      {/* 1. Image Section (Top) with white background and centered content */}
+      <div className="product-image-section">
+        <Link to={`/product/${product.id}`}>
+          <img
+            src={product.image}
+            alt={product.name}
+            className="product-image"
+          />
+        </Link>
       </div>
 
-      {/* Product Info */}
-      <div className="product-info">
-
+      {/* 3. Product Info Section */}
+      <div className="product-info-section">
         {/* Product Name */}
-        <h2>{product.name}</h2>
+        <Link to={`/product/${product.id}`} className="product-name">
+          {product.name}
+        </Link>
 
-        {/* Price */}
-        <p className="price">₹{product.price}</p>
+        {/* Product Price */}
+        <p className="product-price">₹{product.price}</p>
 
-        {/* Sizes */}
-        <div className="product-sizes">
-          {product.sizes?.map((size, index) => (
-            <span key={index}>{size}</span>
-          ))}
+        {/* 4. Buttons Section (Side by side) */}
+        <div className="product-buttons-section">
+          <button
+            className="add-to-cart-btn"
+            onClick={() => addToCart(product)}
+          >
+            Add to Cart
+          </button>
+          <Link to={`/product/${product.id}`} className="view-product-btn">
+            View
+          </Link>
         </div>
-
-        {/* Buttons */}
-        <div className="product-buttons">
-          <button className="add-cart-btn">Add to Cart</button>
-          <Link to={`/product/${product.id}`} className="view-btn">View</Link>
-        </div>
-
       </div>
-
     </div>
   );
 };

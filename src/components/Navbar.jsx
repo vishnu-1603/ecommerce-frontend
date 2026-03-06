@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect, useRef } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { useCart } from "../context/CartContext";
 import "./Navbar.css";
 
 const megaMenuData = {
@@ -10,18 +12,33 @@ const megaMenuData = {
 const Navbar = () => {
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [showProfileDropdown, setShowProfileDropdown] = useState(false);
 
-  // Close mega menu when clicking outside
+  const { user, isAuthenticated, logout } = useAuth();
+  const { cart } = useCart();
+  const navigate = useNavigate();
+  const dropdownRef = useRef(null);
+
+  // Close mega menu and dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (e) => {
-      if (!e.target.closest(".navbar-item")) {
+      if (!e.target.closest(".navbar-item") && !e.target.closest(".profile-container")) {
         setOpenMenu(null);
+        setShowProfileDropdown(false);
       }
     };
 
     document.addEventListener("click", handleClickOutside);
     return () => document.removeEventListener("click", handleClickOutside);
   }, []);
+
+  const handleLogout = () => {
+    logout();
+    setShowProfileDropdown(false);
+    navigate("/");
+  };
+
+  const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
 
   return (
     <nav className="navbar">
@@ -36,7 +53,6 @@ const Navbar = () => {
         <ul className="navbar-menu">
           {Object.keys(megaMenuData).map((category) => (
             <li key={category} className="navbar-item">
-
               <button
                 type="button"
                 className="navbar-link"
@@ -77,12 +93,36 @@ const Navbar = () => {
 
         {/* Right Buttons */}
         <div className="navbar-buttons">
-          <Link to="/login" className="login-btn">
-            Login
-          </Link>
+          {isAuthenticated ? (
+            <div className="profile-container" ref={dropdownRef}>
+              <button
+                className="profile-icon"
+                onClick={() => setShowProfileDropdown(!showProfileDropdown)}
+              >
+                <div className="user-avatar">
+                  {user.name?.[0].toUpperCase() || "U"}
+                </div>
+                <span>Hi, {user.name}</span>
+              </button>
+
+              {showProfileDropdown && (
+                <div className="profile-dropdown">
+                  <Link to="/profile" onClick={() => setShowProfileDropdown(false)}>My Profile</Link>
+                  <Link to="/orders" onClick={() => setShowProfileDropdown(false)}>My Orders</Link>
+                  <Link to="/profile" onClick={() => setShowProfileDropdown(false)}>Settings</Link>
+                  <button onClick={handleLogout} className="logout-action">Logout</button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <Link to="/login" className="login-btn">
+              Login
+            </Link>
+          )}
 
           <Link to="/cart" className="cart-btn">
             Cart
+            {totalItems > 0 && <span className="cart-badge">{totalItems}</span>}
           </Link>
         </div>
 
@@ -109,21 +149,24 @@ const Navbar = () => {
             </li>
           ))}
 
-          <li>
-            <Link to="/login" onClick={() => setMobileOpen(false)}>
-              Login
-            </Link>
-          </li>
+          {isAuthenticated ? (
+            <>
+              <li><Link to="/profile" onClick={() => setMobileOpen(false)}>Profile</Link></li>
+              <li><Link to="/orders" onClick={() => setMobileOpen(false)}>Orders</Link></li>
+              <li><button onClick={handleLogout} className="mobile-logout">Logout</button></li>
+            </>
+          ) : (
+            <li>
+              <Link to="/login" onClick={() => setMobileOpen(false)}>
+                Login
+              </Link>
+            </li>
+          )}
 
           <li>
             <Link to="/cart" onClick={() => setMobileOpen(false)}>
               Cart
             </Link>
-          </li>
-
-          <li className="mobile-search">
-            <input type="text" placeholder="Search clothes..." />
-            <button type="button">Search</button>
           </li>
         </ul>
       )}

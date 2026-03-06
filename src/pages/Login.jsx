@@ -1,9 +1,16 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import "./Login.css";
 
 const Login = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Redirect to the path they came from, or /checkout if they were coming from cart
+  const from = location.state?.from?.pathname || "/";
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -11,18 +18,15 @@ const Login = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert("Login Successful");
+    if (login(formData.email, formData.password)) {
+      navigate(from, { replace: true });
+    }
   };
 
   return (
-    <div className="login-container">
-
-      {/* Animated Background */}
-      <div className="animated-bg"></div>
-
+    <div className="login-page">
       <div className="login-card">
-        <h1 className="login-title">Welcome Back!</h1>
-        <p className="login-subtitle">Login to your account to continue</p>
+        <h1 className="login-title">Sign In</h1>
 
         <form onSubmit={handleSubmit} className="login-form">
           <div className="form-group">
@@ -30,7 +34,8 @@ const Login = () => {
             <input
               type="email"
               name="email"
-              placeholder="Enter your email"
+              placeholder="Email address"
+              value={formData.email}
               onChange={handleChange}
               required
             />
@@ -40,21 +45,18 @@ const Login = () => {
             <input
               type="password"
               name="password"
-              placeholder="Enter your password"
+              placeholder="Password"
+              value={formData.password}
               onChange={handleChange}
               required
             />
           </div>
 
-          <div className="forgot-password">
-            <a href="#">Forgot password?</a>
-          </div>
-
-          <button type="submit" className="login-button">Login</button>
+          <button type="submit" className="login-button">Sign In</button>
         </form>
 
-        <p className="signup-text">
-          Don't have an account? <Link to="/signup" className="signup-link">Sign up</Link>
+        <p className="signup-prompt">
+          New to our store? <Link to="/signup" className="signup-link">Create account</Link>
         </p>
       </div>
     </div>
